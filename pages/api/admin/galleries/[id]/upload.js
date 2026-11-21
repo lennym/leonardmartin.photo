@@ -87,7 +87,7 @@ const Upload = withApiAuthGateway(async function (req, res) {
           exif,
         });
       }
-      return res.revalidate(`/galleries/${gallery_id}`);
+      await res.revalidate(`/galleries/${gallery_id}`);
       return res.status(200).json({ id, gallery_id, filename, hash, skipped });
     }
   } catch (e) {
