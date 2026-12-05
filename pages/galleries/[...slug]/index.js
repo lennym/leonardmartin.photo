@@ -219,6 +219,8 @@ export default function Gallery(props) {
 
   if (selected) {
     images = images.filter((image) => image.pick || image.id === cover);
+  } else {
+    images = images.filter((image) => image.id !== cover);
   }
 
   const getCallout = (index) => {
